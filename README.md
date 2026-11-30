@@ -1,3 +1,20 @@
+# Source HTTP (suporta o pico de 100 req/s vindas do Orion)
+cygnus-ngsi.sources.http-source.threads = 50
+
+# Channel em memória (folga de ~4 minutos caso o PostgreSQL fique lento)
+cygnus-ngsi.channels.postgresql-channel.type = memory
+cygnus-ngsi.channels.postgresql-channel.capacity = 25000
+cygnus-ngsi.channels.postgresql-channel.transactionCapacity = 1000
+
+# Sink PostgreSQL
+cygnus-ngsi.sinks.postgresql-sink.type = com.telefonica.iot.cygnus.sinks.NGSIPostgreSQLSink
+cygnus-ngsi.sinks.postgresql-sink.attr_persistence = row
+cygnus-ngsi.sinks.postgresql-sink.batch_size = 500
+cygnus-ngsi.sinks.postgresql-sink.batch_timeout = 2
+cygnus-ngsi.sinks.postgresql-sink.batch_ttl = 5
+
+
+
 # Sistema Especialista em Logística de Envio
 
 Trabalho de Inteligência Artificial voltado ao desenvolvimento de um Sistema Especialista para tomada de decisão no envio de pedidos (Frota Própria vs. Terceirizada).
