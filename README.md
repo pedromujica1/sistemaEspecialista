@@ -1,3 +1,4 @@
+  ```bash
 # Copiar arquivos para o FS16 (usando nome explícito e automático)
 sudo ./fs16 copyin /dev/sdb1 main.c MAIN.C
 sudo ./fs16 copyin /dev/sdb1 README.md
@@ -9,8 +10,9 @@ sudo ./fs16 list /dev/sdb1
 # Extrair o PDF de volta para o HD e comparar o hash
 sudo ./fs16 copyout /dev/sdb1 SPEC.PDF /tmp/spec_extraido.pdf
 sha256sum Especificação-SistemaArquivos.pdf /tmp/spec_extraido.pdf
+  ```
 
-
+  ```bash
 # Source HTTP (suporta o pico de 100 req/s vindas do Orion)
 cygnus-ngsi.sources.http-source.threads = 50
 
@@ -25,8 +27,7 @@ cygnus-ngsi.sinks.postgresql-sink.attr_persistence = row
 cygnus-ngsi.sinks.postgresql-sink.batch_size = 500
 cygnus-ngsi.sinks.postgresql-sink.batch_timeout = 2
 cygnus-ngsi.sinks.postgresql-sink.batch_ttl = 5
-
-
+  ```
 
 # Sistema Especialista em Logística de Envio
 
